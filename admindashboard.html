@@ -37,30 +37,19 @@
             <a class="nav-link active" aria-current="page" href="#add-book" data-tab="add-book">Add Book</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#book-report" data-tab="book-report">Book Report</a>
+            <a class="nav-link" href="#book-report" onclick="book_report()" data-tab="book-report">Book Report</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#issue-book" data-tab="issue-book">Issue Book</a>
+            <a class="nav-link" href="#issue-book" onclick="issue_book()" data-tab="issue-book">Issue Book</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#book-requests" data-tab="book-requests">Book Requests</a>
+            <a class="nav-link" href="#book-requests" onclick="book_requests()" data-tab="book-requests">Book Requests</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#student-report" data-tab="student-report">Student Report</a>
+            <a class="nav-link" href="#student-report" onclick="student_report()" data-tab="student-report">Student Report</a>
           </li>
           <li class="nav-item">
             <a class="nav-link" href="#book-issue-report" data-tab="book-issue-report">Book Issue Report</a>
-          </li>
-          <li class="nav-item">
-            <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
-              Menu
-            </button>
-            <!-- <div class="menu">
-              <a class="menu-item" href="#">Action</a>
-              <a class="menu-item" href="#">Another action</a>
-              <hr class="menu-divider">
-              <a class="menu-item" href="#">Something else here</a>
-            </div> -->
           </li>
           
         </ul>
@@ -96,67 +85,50 @@
       <div class="col-lg-8 col-xl-7">
         <div class="card border-0 shadow rounded-4">
           <div class="card-body p-4 p-md-5">
-            <form action="addbookserver_page.php" method="post" enctype="multipart/form-data">
+            <form onsubmit="addanewBook(); return false;">
               <div class="row g-3">
                 <div class="col-md-6">
                   <label for="bookname" class="form-label fw-semibold">Book Name</label>
-                  <input type="text" class="form-control" id="bookname" name="bookname" required>
+                  <input type="text" class="form-control" id="new_book_bookname" name="bookname" required>
                 </div>
 
                 <div class="col-md-6">
                   <label for="bookdetail" class="form-label fw-semibold">Detail</label>
-                  <input type="text" class="form-control" id="bookdetail" name="bookdetail">
+                  <input type="text" class="form-control" id="new_book_bookdetail" name="bookdetail">
                 </div>
 
                 <div class="col-md-6">
                   <label for="bookauthor" class="form-label fw-semibold">Author</label>
-                  <input type="text" class="form-control" id="bookauthor" name="bookaudor">
+                  <input type="text" class="form-control" id="new_book_bookauthor" name="bookaudor">
                 </div>
 
-                <div class="col-md-6">
-                  <label for="bookpub" class="form-label fw-semibold">Publication</label>
-                  <input type="text" class="form-control" id="bookpub" name="bookpub">
+                <div class="col-12 pt-2">
+                  <label class="fw-semibold form-label">Genre</label>
+                  <select class="form-control" id="new_book_genre_selection">
+                    <option value="Fantasy">Fantasy</option>
+                    <option value="Mystery">Mystery</option>
+                    <option value="Educational">Educational</option>
+                    <option value="Self Help">Self Help</option>
+                  </select>
                 </div>
-
-                <fieldset class="col-12">
-                  <legend class="form-label fw-semibold fs-6 mb-2">Branch</legend>
-                  <div class="d-flex flex-wrap gap-3">
-                    <div class="form-check">
-                      <input class="form-check-input" type="radio" name="branch" id="branchOther" value="other" required>
-                      <label class="form-check-label" for="branchOther">Other</label>
-                    </div>
-                    <div class="form-check">
-                      <input class="form-check-input" type="radio" name="branch" id="branchBSIT" value="BSIT">
-                      <label class="form-check-label" for="branchBSIT">BSIT</label>
-                    </div>
-                    <div class="form-check">
-                      <input class="form-check-input" type="radio" name="branch" id="branchBSCS" value="BSCS">
-                      <label class="form-check-label" for="branchBSCS">BSCS</label>
-                    </div>
-                    <div class="form-check">
-                      <input class="form-check-input" type="radio" name="branch" id="branchBSSE" value="BSSE">
-                      <label class="form-check-label" for="branchBSSE">BSSE</label>
-                    </div>
-                  </div>
-                </fieldset>
 
                 <div class="col-md-6">
                   <label for="bookprice" class="form-label fw-semibold">Price</label>
-                  <input type="number" class="form-control" id="bookprice" name="bookprice" min="0" step="0.01">
+                  <input type="number" class="form-control" id="new_book_bookprice" name="bookprice" min="0" step="0.01">
                 </div>
 
                 <div class="col-md-6">
                   <label for="bookquantity" class="form-label fw-semibold">Quantity</label>
-                  <input type="number" class="form-control" id="bookquantity" name="bookquantity" min="0" step="1">
+                  <input type="number" class="form-control" id="new_book_bookquantity" name="bookquantity" min="0" step="1">
                 </div>
 
                 <div class="col-12">
                   <label for="bookphoto" class="form-label fw-semibold">Book Photo</label>
-                  <input type="file" class="form-control" id="bookphoto" name="bookphoto" accept="image/*">
+                  <input type="file" class="form-control" id="new_book_bookphoto" name="bookphoto" accept="image/*">
                 </div>
 
                 <div class="col-12 pt-2">
-                  <button type="submit" class="btn btn-primary px-4">Add Book</button>
+                  <button type="submit" onclick="addanewBook()" class="btn btn-primary px-4" id="addBook">Add Book</button>
                 </div>
               </div>
             </form>
@@ -183,29 +155,19 @@
       <th scope="col">Quantity</th>
       <th scope="col">Available</th>
       <th scope="col">Rent</th>
-      <th scope="col">View Book</th>
     </tr>
   </thead>
-  <tbody>
+  <template id="book_report_template">
     <tr>
-      <th scope="row">1</th>
-      <td>Atomic Habits</td>
-      <td>Rs. 500</td>
-      <td>15</td>
-      <td>10</td>
-      <td>5</td>
-      <td><button type="button" class="btn-solid theme-info">View Book</button></td>
+        <th scope="row" id="sn">1</th>
+        <td id="book_report_name">title</td>
+        <td id="book_report_price">price</td>
+        <td id="book_report_quantity">Quantity</td>
+        <td id="book_report_available">quantity_left</td>
+        <td id="book_report_rent">rent_price</td>
     </tr>
-    <tr>
-      <th scope="row">2</th>
-      <td>Concepts of Physics</td>
-      <td>Rs. 1000</td>
-      <td>20</td>
-      <td>5</td>
-      <td>15</td>
-       <td><button type="button" class="btn-solid theme-info">View Book</button></td>
-    </tr>
-  </tbody>
+  </template>
+  <tbody id="book_report_container"></tbody>
 </table>
         </div>
 </div>
@@ -215,37 +177,24 @@
 
 <div class="tab-panel issue-book">
   <section class="container py-4">
-    <h2 class="mb-4"><mark>ISSUE BOOK</mark></h2>
+    <h2 class="mb-4"><mark>Issue Books</mark></h2>
     <div class="input-group mb-3">
-  <label class="input-group-text" for="inputGroupSelect01">Choose Book</label>
-  <select class="form-control" id="inputGroupSelect01">
-    <option selected>Choose...</option>
-    <option value="1">Atomic Habits</option>
-    <option value="2">Concepts of Physics</option>
-    <option value="3">Three</option>
-  </select>
-</div>
+      <label class="input-group-text" for="book_to_issue">Choose Book</label>
+      <select class="form-control" id="book_to_issue">
+      </select>  
+    </div>
 
 <div class="input-group mb-3">
-  <select class="form-control" id="inputGroupSelect02">
-    <option selected>Choose...</option>
-    <option value="1">User 1</option>
-    <option value="2">User 2</option>
-    <option value="3">User 3</option>
-  </select>
   <label class="input-group-text" for="inputGroupSelect02">Select Student</label>
-</div>
-
-<div class="input-group mb-3">
-  <label class="input-group-text" for="inputGroupSelect01">Number of Days</label>
-    <input type="number" class="form-control" placeholder="E.g. 7" aria-label="Username" aria-describedby="basic-addon1">
-    <button type="submit" class="btn-solid theme-accent submit">Submit</button>
+  <select class="form-control" id="book_issue_tab_users">
+  </select>
+  <button type="submit" class="btn-solid theme-accent submit" id="book_issue_tab_submit_btn">Submit</button>
 </div>
 </section>
 </div>
 <div class="tab-panel book-requests">
   <section class="container py-4">
-    <h2 class="mb-4"><mark>BOOK REQUESTS</mark></h2>
+    <h2 class="mb-4"><mark>Book Requests</mark></h2>
    <div class="card book-report-card bg-white border-0 rounded-4 shadow-sm">
       <div class="card-body p-4">
         <div class="table-responsive">
@@ -256,30 +205,20 @@
       <th scope="col">Person Name</th>
       <th scope="col">Person type</th>
       <th scope="col">Book Name</th>
-      <th scope="col">Days</th>
       <th scope="col">Approve</th>
     
     </tr>
   </thead>
-  <tbody>
+  <template id="book_request_template">
     <tr>
-      <th scope="row">1</th>
-      <td>User 1</td>
-      <td>Student</td>
-      <td>Atomic Habits</td>
-      <td>7</td>
-     <td><button type="button" class="btn-outline theme-success">Approve</td>
-      
+      <th scope="row" id="sn">1</th>
+      <td id="book_request_username">User 1</td>
+      <td id="book_request_acctype">Student</td>
+      <td id="book_request_title">Atomic Habits</td>
+     <td><button type="button" id="book_request_approve" class="btn-outline theme-success">Approve</td>
     </tr>
-    <tr>
-     <th scope="row">2</th>
-      <td>User 2</td>
-      <td>Teacher</td>
-      <td>Concepts of Physics</td>
-      <td>7</td>
-     <td><button type="button" class="btn-outline theme-success">Approve</td>
-    </tr>
-  </tbody>
+  </template>
+  <tbody id="book_request_container"></tbody>
 </table>
         </div>
 </div>
@@ -289,7 +228,7 @@
 
 <div class="tab-panel student-report">
   <section class="container py-4">
-    <h2 class="mb-4"><mark>STUDENT REPORT</mark></h2>
+    <h2 class="mb-4"><mark>Student Report</mark></h2>
      <div class="card book-report-card bg-white border-0 rounded-4 shadow-sm">
       <div class="card-body p-4">
         <div class="table-responsive">
@@ -303,22 +242,16 @@
       <th scope="col">Delete</th>
       </tr>
   </thead>
-  <tbody>
+  <template id="student_report_template">
     <tr>
-      <th scope="row">1</th>
-      <td>User 1</td>
-      <td>example@gmail.com</td>
-      <td>Student</td>
-      <td><button type="button" class="btn-outline theme-danger">Delete</td>
+      <th scope="row" id="sn">1</th>
+      <td id="username">User 1</td>
+      <td id="email">example@gmail.com</td>
+      <td id="account_type">Student</td>
+      <td><button type="button" id="delete" class="btn-outline theme-danger">Delete</td>
     </tr>
-    <tr>
-      <th scope="row">2</th>
-      <td>User 2</td>
-      <td>example2@gmail.com</td>
-      <td>Teacher</td>
-      <td><button type="button" class="btn-outline theme-danger">Delete</td>
-    </tr>
-   </tbody>
+  </template>
+  <tbody id="student_report_container"></tbody>
 </table>
         </div>
 </div>
@@ -344,26 +277,20 @@
       <th scope="col">Issue Type</th>
     </tr>
   </thead>
-  <tbody>
-    <tr>
-      <th scope="row">1</th>
-      <td>User 1</td>
-      <td>Atomic Habits</td>
-      <td>202X/XX/XX</td>
-      <td>202X/XX/XX</td>
-      <td>0</td>
-      <td>Student</td>
-    </tr>
-    <tr>
-     <th scope="row">2</th>
-      <td>User 2</td>
-      <td>Concepts of Physics</td>
-      <td>202X/XX/XX</td>
-      <td>202X/XX/XX</td>
-      <td>0</td>
-      <td>Teacher</td>
-    </tr>
-  </tbody>
+  
+    <template id="book_issue_report_template">
+      <tr>
+        <th scope="row" id="sn">1</th>
+        <td id="borrowed_user"></td>
+        <td id="borrowed_book_title"></td>
+        <td id="borrowed_book_date"></td>
+        <td id="return_book_date"></td>
+        <td id="book_fine"></td>
+        <td id="account_type"></td>
+      </tr>
+    </template>
+
+  <tbody id="book_issue_report_container"></tbody>
 </table>
         </div>
       </div>
@@ -375,7 +302,6 @@
 <footer class="text-center py-3 mt-4">
   <p class="mb-0">© 2026 LibNest • Online Library Management System</p>
 </footer>
-
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
     <script src="admindashscript.js"></script>
 </body>

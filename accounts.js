@@ -1,13 +1,21 @@
-let defaultAccounts = [
-    { username: "demo", password: "demo", account_type: "student" },
-    { username: "admin", password: "admin",account_type: "admin" },
+const defaultAccounts = [
+    { username: "demo", password: "demo", account_type: "student", mail:"victor@gmail.com"},
+    { username: "admin", password: "admin",account_type: "admin" , mail:"admin@library.com"},
 ]
 
 if ( !JSON.parse(localStorage.getItem("accounts"))){
     localStorage.setItem("accounts", JSON.stringify(defaultAccounts));
 }
 
-let accounts =JSON.parse(localStorage.getItem("accounts"));
+//const BookRequests = [
+//    {Title: "", synopis:"", genre:"", author:"", publisher:"", requested_by:"", days: 0}
+//]
+
+//if (!localStorage.getItem("BookRequests")){
+//    localStorage.setItem("BookRequests", JSON.stringify(BookRequests));
+//}
+
+const accounts =JSON.parse(localStorage.getItem("accounts"));
 if (localStorage.getItem("loggedInAs")){
     localStorage.setItem("loggedInAs", "");
 }
@@ -57,13 +65,14 @@ function CreateAccount(){
     const userName = document.getElementById("NewUserUsername").value;
     const password = document.getElementById("NewUserPassword").value;
     const account_type = document.getElementById("account_type").value;
+    const mail = document.getElementById("email").value;
 
     if (!userName || !password){
         alert("Enter a username and password.");
         return;
     }
-    defaultAccounts.push({ username: userName, password: password, account_type: account_type });
+    defaultAccounts.push({ username: userName, password: password, account_type: account_type, mail: mail });
     localStorage.setItem("accounts", JSON.stringify(defaultAccounts));
-    window.location.href="login.html"
+    window.location.href="index.html"
     alert("Account Created Successfully");
 }

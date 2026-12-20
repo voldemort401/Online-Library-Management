@@ -1,34 +1,30 @@
 const tabLinks = document.querySelectorAll(".nav-link[data-tab]");
 const tabPanels = document.querySelectorAll(".tab-panel");
 
-const BookRequests=[
-  {Title:"Poor Folk", synopsis:""}
-]
-
 const defaultBooks=[
     {Title:"The Lord of the rings", Synopsis:"The title refers to the story's main antagonist, the Dark Lord Sauron, who in an earlier age created the One Ring\
         allowing him to rule the other Rings of Power given to men, dwarves, and elves, in his campaign to conquer all of Middle-earth.\
         From homely beginnings in the Shire, a hobbit land reminiscent of the English countryside, the story ranges across Middle-earth,\
-        following the quest to destroy the One Ring, seen mainly through the eyes of the hobbits Frodo, Sam, Merry, and Pippin", Image_File:"assets/Lordofrings.jpg", Quantity:2, BorrowedBy:[{username:"demo", borrowed_date:0}], author: "J. R. R. Tolkien"},
+        following the quest to destroy the One Ring, seen mainly through the eyes of the hobbits Frodo, Sam, Merry, and Pippin", genre:"Fantasy", price: 500 ,Image_File:"assets/Lordofrings.jpg", Quantity:2, avail_quantity:2, BorrowedBy:[{username:"demo", borrowed_date:0}], author: "J. R. R. Tolkien"},
 
     {Title:"The Hound of the Baskervilles", Synopsis:"The Hound of the Baskervilles is the third of the four crime novels by British writer \
                                                       Arthur Conan Doyle featuring the detective Sherlock Holmes. Originally serialised in \
                                                       The Strand Magazine from August 1901 to April 1902, it is set largely on Dartmoor, \
                                                       Devon, in England's West Country, and follows Holmes and Watson investigating the legend\
-                                                       of a fearsome, diabolical hound of supernatural origin.", Image_File:"assets/HoundofBaskerville.jpg", Quantity:2, BorrowedBy:[], author: "Arthur Conan Doyle"},
+                                                       of a fearsome, diabolical hound of supernatural origin.", genre:"Mystrey",price:500 ,Image_File:"assets/HoundofBaskerville.jpg", Quantity:2, avail_quantity:2, BorrowedBy:[], author: "Arthur Conan Doyle"},
 
     {Title:"Crime and Punishment", Synopsis:"The protagonist, a destitute former law student named \
                                              Raskolnikov, commits the titular crime on approximately page 75 of 500. On the other hand, \
                                              the rest of the story—the punishment—is like walking a highwire over the Grand Canyon while \
-                                             trying to shave with a straight razor.", Image_File:"assets/CrimeAndPunishment.jpg", Quantity:2, BorrowedBy:[], author: "Fyodor Dostevsky"},
+                                             trying to shave with a straight razor.", genre: "Fantasy", Image_File:"assets/CrimeAndPunishment.jpg", price: 500,Quantity:2,avail_quantity:2, BorrowedBy:[], author: "Fyodor Dostevsky"},
 
     {Title:"The Hobbit", Synopsis:"The Hobbit is set in Middle-earth and follows home-loving Bilbo Baggins, \
                                 the titular hobbit who joins the wizard Gandalf and the thirteen dwarves of Thorin's Company on a quest to\
                                 reclaim the dwarves' home and treasure from the dragon Smaug. Bilbo's journey takes him from his peaceful\
                                 rural surroundings into more sinister territory. The story is told in the form of a picaresque or episodic\
-                                quest; several chapters introduce a new type of monster or threat as Bilbo progresses through the landscape", Image_File:"assets/TheHobbit.jpg", Quantity:2, BorrowedBy:[],author: "J. R. R. Tolkien"},
+                                quest; several chapters introduce a new type of monster or threat as Bilbo progresses through the landscape", genre:"Fantasy",price: 350,Image_File:"assets/TheHobbit.jpg", Quantity:2, avail_quantity:2, BorrowedBy:[],author: "J. R. R. Tolkien"},
 
-    {Title:"Concept Of Physics", Synopsis:"A deep dive into conceptual and differential physics" ,Image_File: "assets/concept-of-physics.webp", Quantity: 16, BorrowedBy:[], author: "HC Verma"},
+    {Title:"Concept Of Physics", Synopsis:"A deep dive into conceptual and differential physics" , genre: "Educational", price: 300,Image_File: "assets/concept-of-physics.webp", Quantity: 16, avail_quantity:16,BorrowedBy:[], author: "HC Verma"},
 ];
 
 if (! localStorage.getItem("Books")){
@@ -58,18 +54,24 @@ books.forEach(books => {
     const synopsis = card.querySelector(".synopsis");
     const readmore_button = card.querySelector(".readmore");
     const borrow_button = card.querySelector(".borrow-btn");
-    const quantity_left = card.querySelector(".quantity_left");
+    const quantity = card.querySelector(".quantity_left");
 
     card.querySelector(".title").textContent = books.Title;
     card.querySelector(".synopsis").textContent = books.Synopsis;
     card.querySelector(".book-img").src = books.Image_File;
-    card.querySelector(".quantity_left").textContent = `Quantity Left ${books.Quantity}`;
+    card.querySelector(".quantity_left").textContent = `Quantity Left ${books.avail_quantity}`;
+    card.querySelector(".genre").textContent = `Genre: ${books.genre}`;
     synopsis.textContent = books.Synopsis;
 
 
     // Attach the borrow functionality
+    if (books.avail_quantity <= 0){
+      borrow_button.classList.add("disabled");
+      borrow_button.textContent = "Unavailable";
+      borrow_button.classList.add("theme-danger");
+    }
     borrow_button.addEventListener("click", () => {
-        borrow(books.Title, borrow_button, quantity_left);
+        borrow(books.Title, borrow_button, quantity);
     });
 
     readmore_button.addEventListener("click", ()=> {
@@ -114,13 +116,13 @@ function logout(){
   window.location.href="index.html";
 }
 
-function borrow(title, borrow_button, quantity_left){
+function borrow(title, borrow_button, quantity){
   books.forEach(book => {
     if (book.Title == title){
       const borrowed_data = {username: current_user, borrowed_date: Date.now()}
-      book.Quantity -= 1;
+      book.avail_quantity -= 1;
       book.BorrowedBy.push(borrowed_data);
-      quantity_left.textContent = `Quantity Left ${book.Quantity}`;
+      quantity.textContent = `Quantity Left: ${book.avail_quantity}`;
       
       
       book.BorrowedBy.forEach(user=>{
@@ -154,7 +156,7 @@ function show_borrowed_books(){
 
         // 1209600000miliseconds ~~ 14 days
         const return_date = entry.borrowed_date+1209600000;
-        const remaining = return_date - entry.borrowed_date;
+        const remaining = return_date - Date.now();
         
 
         const return_year =  new Date(return_date).getFullYear();
@@ -163,14 +165,16 @@ function show_borrowed_books(){
 
         borrowed_books_tmplate.querySelector("#borrowed_book_date").textContent = `${years}-${months}-${day}`;
         borrowed_books_tmplate.querySelector("#borrowed_book_return_date").textContent = `${return_year}-${return_month}-${return_day}`;
-        borrowed_books_tmplate.querySelector("#borrowed_book_return_days_rem").textContent = `${new Date(remaining).getDate()}`;
+
         // if return date has not passed
         if (remaining > 0){
-          borrowed_books_tmplate.querySelector("#borrowed_book_fine").textContent = "0";
+          borrowed_books_tmplate.querySelector("#borrowed_book_fine").textContent = "Rs 0";
+          borrowed_books_tmplate.querySelector("#borrowed_book_return_days_rem").textContent = `${new Date(remaining).getDate()}`;
         }        
         else{
           const fine = Math.floor(Math.abs(remaining) / 86400000) * 10;
-          borrowed_books_tmplate.querySelector("#borrowed_book_fine").textContent = fine;
+          borrowed_books_tmplate.querySelector("#borrowed_book_fine").textContent = `Rs ${fine}`;
+          borrowed_books_tmplate.querySelector("#borrowed_book_return_days_rem").textContent = `Return ASAP!`;
         }
 
         borrowed_book_container.appendChild(borrowed_books_tmplate);
@@ -181,7 +185,22 @@ function show_borrowed_books(){
 }
 
 function book_request_submit(){
-  
+  if (!localStorage.getItem("BookRequests")){
+    const BookRequests=[];
+  }
+  else{
+    const BookRequests = JSON.parse(localStorage.getItem("BookRequests"));
+  }
+
+  const book =  {Title: "", synopis:"", genre:"", author:"", publisher:"", requested_by:""};
+  book.Title = document.getElementById("bookname").value;
+  book.synopis = document.getElementById("bookdetail").value;
+  book.genre = document.getElementById("genre-selection").value;
+  book.author = document.getElementById("bookauthor").value;
+  book.publisher = document.getElementById("bookpub").value;
+  book.requestedBy = current_user;
+  BookRequests.push(book);
+  localStorage.setItem("BookRequests", JSON.stringify(BookRequests));
 }
 
 function showTab(tabName) {
