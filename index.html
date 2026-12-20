@@ -1,27 +1,50 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>LibNest-Login</title>
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
-        <link href="account_page.css" rel="stylesheet">
-         <link rel="icon" href="book-half.svg" type="image/svg+xml">
-    </head>
-    <body>
-        <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
-        <div class="container">
-            <div class="form-field login justify-content-center align-items-center">
-                <legend>Login: <br> Don't have an account? <a href="account_creation.html">Create one</a></legend>
-                <label class="form-label lbl"> Username </label>
-                <input type="text" class="form-control w-auto" id="LoginUsername" placeholder="e.g. John Doe">
-                <br></br>
-                <label class="form-label lbl"> Password </label>
-                <input type="password" class="form-control w-auto" id="LoginPassword" placeholder="Password">
-                <br> 
-                <button class="btn-solid theme-accent" onclick="checkLogin()">Login</button>
-                <br>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LibNest-Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="icon" href="/assets/book-half.svg">
+    <link rel="stylesheet" href="loginstyle.css">
+</head>
+<body>
+    <div class="container py-4">
+        <div class="row g-4 align-items-stretch">
+            <div class="col-12 lg:col-6">
+                <div class="card h-100">
+                    <div class="card-body d-flex flex-column align-items-center justify-content-center text-center">
+                        <img src="assets/logo.png" class="img-fluid" width="300" height="300" alt="LibNest logo">
+                        <h1 class="title">Everything you need for <span>Effective Library Management.</span></h1>
+                        <p>Discover a wide variety of Services that'll make library management hassle free</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 lg:col-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <h2 class="card-title mb-4">LOGIN</h2>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="ussr-name" class="form-label">Username</label>
+                                    <input type="text" class="form-control" id="LoginUsername" name="user-name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="password" class="form-label">Password</label>
+                                    <input type="password" class="form-control" id="LoginPassword" name="password" required>
+                                </div>
+                                <span style="color: rgb(251, 0, 0);">Don't have an account?&nbsp&nbsp<a href="account_creation.html">Register</a></span>
+                                <div class="col-12 d-flex justify-content-center">
+                                    <button type="submit" onclick="checkLogin()" class="btn-solid theme-accent">Login</button>
+                                </div>
+                            </div>
+                    </div>
+                </div>
             </div>
         </div>
-        <script src="accounts.js"></script>
+    </div>
+            <script src="accounts.js"></script>
 
-    </body>
+        <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+</body>
 </html>

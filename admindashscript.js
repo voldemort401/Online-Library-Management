@@ -207,19 +207,16 @@ function addanewBook(){
   const book_genre    = document.getElementById("new_book_genre_selection").value;
   const book_price    = document.getElementById("new_book_bookprice").value;
   const book_quantity = document.getElementById("new_book_bookquantity").value;
-  const book_image    = document.getElementById("new_book_bookphoto");
+  const bookImage    = document.getElementById("new_book_bookphoto");
   const addbutton     = document.getElementById("addBook");
-  const filename      = "";
-
-  book_image.addEventListener("change", ()=> {
-    if (this.files && this.files.length > 0){
-      filename = this.files[0].name;
-    }
-  })
   
+  
+  const filename = bookImage.files?.[0].name;
   if (filename != ""){
     const book = {Title: book_name, Synopsis: book_synopsis, genre: book_genre, price:book_price, Image_File:`assets/${filename}`, Quantity: book_quantity, avail_quantity: book_quantity, BorrowedBy:[], author: book_author};
+    
     addbutton.addEventListener("click", () => {
+      
       books.forEach(_book => {
         if (_book.Title === book.Title){
           addbutton.classList.add("theme-danger");

@@ -1,58 +1,83 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
 
+:root {
+  --color-primary: #4F46E5;
+  --color-primary-dark: #3730A3;
+  --color-primary-light: #5d5ded;
+  --color-primary-shadow: rgba(79, 70, 229, 0.2);
+  --color-success: #10B981;
+  --color-success-light: #a4f180;
+  --color-success-mint: #76f9a8;
+  --color-info: rgb(20, 176, 244);
+  --color-warning: #f1f163;
+  --color-cyan: rgb(0, 200, 255);
+  --color-periwinkle: #9cb3fe;
+  --color-light-gray: #e2e2e2;
+  --color-light-gray-border: #e7edf2;
+  --color-mint-background: #f0f8f4;
+  --color-white: #FFFFFF;
+  --color-white-15: rgba(255, 255, 255, 0.15);
+  --color-black: #000000;
+  --color-slate-900: #0F172A;
+  --color-slate-shadow: rgba(15, 23, 42, 0.05);
+  --color-slate-shadow-subtle: rgba(15, 23, 42, 0.02);
+  --color-transparent-white: rgba(255, 255, 255, 0);
+}
+
 body{
-    background: linear-gradient(to right, #9cb3fe, #e2e2e2);
+    background: linear-gradient(to right, var(--color-periwinkle), var(--color-light-gray));
+
     font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     
 }
 /* .col{
     padding: 1rem;
-    background-color: rgb(0, 200, 255);
-    border: 2px solid #fff;
-    color: #fff;
+    background-color: var(--color-cyan);
+    border: 2px solid var(--color-white);
+    color: var(--color-white);
 }  */
 .navbar{
   
-    background: linear-gradient(135deg, #10B981 0%, #10B981 70%,#4F46E5 100%);
+    background: linear-gradient(135deg, var(--color-success) 0%, var(--color-success) 70%, var(--color-primary) 100%);
     margin-bottom: 24px;
 }
 .tab-panel{
     display: none;
 }
 .nav-link:hover{
-    border: 2px solid white;
+    border: 2px solid var(--color-white);
 }
 .nav-link:after{
-    border: 2px solid white;
+    border: 2px solid var(--color-white);
 }
 /* p{
-    color: black;
+    color: var(--color-black);
 } */
 h2{
-    color: #5d5ded; 
+    color: var(--color-primary-light);
     text-align: center;
 }
 mark{
     border-radius: 10px;
     margin: 20px;
-    background:linear-gradient(135deg, #a4f180 0%, #76f9a8 60%, #10B981 100%);
+    background:linear-gradient(135deg, var(--color-success-light) 0%, var(--color-success-mint) 60%, var(--color-success) 100%);
 }
 .brand-logo-text span{
-    text-spacing: -0.2rem;
-   color: #4F46E5;
+    letter-spacing: -0.2rem;
+   color: var(--color-primary);
     
 }
 .brand-logo-icon{
     width: 40px;
     height: 40px;
-    background: linear-gradient(135deg,rgb(20, 176, 244) 0%, #f1f163 100%);
-    color: #FFFFFF;
+    background: linear-gradient(135deg, var(--color-info) 0%, var(--color-warning) 100%);
+    color: var(--color-white);
     border-radius: 5px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1.25rem;
-    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.2);
+    box-shadow: 0 4px 10px var(--color-primary-shadow);
     transition: transform 0.25s ease-in-out;
 }
 .navbar-brand{
@@ -61,7 +86,7 @@ mark{
     gap: 0.75rem;
     font-weight: 700;
     font-size: 1.45rem;
-    color:#0F172A;
+    color: var(--color-slate-900);
     letter-spacing: -0.02em;
     flex-shrink: 0;
 }
@@ -80,16 +105,16 @@ mark{
 }
 
 .promo-hero-banner {
-  background: linear-gradient(135deg, #4F46E5 0%, #3730A3 60%, #10B981 100%);
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 60%, var(--color-success) 100%);
   border-radius: 50px;
   padding: 3rem 3.5rem;
-  color: #FFFFFF;
+  color: var(--color-white);
   display: flex;
   align-items: center;
   justify-content: space-between;
   position: relative;
   overflow: hidden;
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 10px 20px -5px var(--color-slate-shadow), 0 4px 6px -2px var(--color-slate-shadow-subtle);
 }
 
 .promo-hero-banner::after {
@@ -97,7 +122,7 @@ mark{
   position: absolute;
   width: 350px;
   height: 350px;
-  background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 70%);
+  background: radial-gradient(circle, var(--color-white-15) 0%, var(--color-transparent-white) 70%);
   top: -100px;
   right: 15%;
   pointer-events: none;
@@ -152,7 +177,7 @@ mark{
     width: 100%;
 }
 .table-hover > tbody > tr:hover > * {
-  background-color: #f0f8f4;
+  background-color: var(--color-mint-background);
 }
 
 .synopsis {
@@ -167,7 +192,7 @@ mark{
 }
 /* .book-report-card .table > :not(caption) > * > * {
   padding: 1rem;
-  border-bottom-color: #e7edf2;
+  border-bottom-color: var(--color-light-gray-border);
 }
 
 
